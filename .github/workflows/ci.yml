@@ -1,11 +1,10 @@
 name: CI
 
 on:
-  push:
-    branches: [ himanshu ]
+  workflow_call:
   
 jobs:
-  frontend-linting:
+  Code-linting:
     name: Run Linting on frontend
     runs-on: ubuntu-latest
     
@@ -28,13 +27,6 @@ jobs:
         working-directory: ./frontend
         run: npm run lint
 
-  backend-linting:
-    name: Run Linting on backend
-    runs-on: ubuntu-latest
-    steps:
-      - name: Code Checkout
-        uses: actions/checkout@v7
-
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -47,5 +39,3 @@ jobs:
         with:
           version: latest
           working-directory: ./backend
-
-      
