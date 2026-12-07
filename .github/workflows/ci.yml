@@ -22,7 +22,7 @@ jobs:
 
       - name: Install Node.js dependencies
         working-directory: ./frontend
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
       - name: Run Linter
         run: npm run lint
@@ -37,7 +37,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version-file: 'go.mod'
+          go-version-file: 'backend/go.mod'
           cache-dependency-path: 'backend/go.sum'
       
       - name: Run golangci-lint
