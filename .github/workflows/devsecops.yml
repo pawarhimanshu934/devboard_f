@@ -22,3 +22,8 @@ jobs:
     name: Dockerfile and Image Scanning
     uses: ./.github/workflows/docker-scan.yml
     secrets: inherit
+
+  Sonar-Scan:
+    name: Checking Code-Quality using SonarQube
+    uses: ./.github/workflows/sonarqube.yml
+    secrets: inherit
