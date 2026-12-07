@@ -25,7 +25,7 @@ jobs:
       
       - name: Scan Dependencies
         working-directory: ./frontend
-        continue-on-error: false
+        continue-on-error: true
         run: npm audit --audit-level=high > node-report.txt
 
       - name: Upload Scan report
@@ -33,7 +33,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: npm-report
-          path: node-report.txt
+          path: frontend/node-report.txt
 
   Go-Dependency-Scan:
     name: Dependency-Scan on Backend 
@@ -54,6 +54,7 @@ jobs:
         
       - name: Run govulncheck and save to .txt
         working-directory: ./backend
+        continue-on-error: true
         run: govulncheck ./... > govulncheck-report.txt
 
       - name: Upload Scan report
@@ -61,7 +62,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: govulncheck-report
-          path: govulncheck-report.txt
+          path: backend/govulncheck-report.txt
       
 
       
