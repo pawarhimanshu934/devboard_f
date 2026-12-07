@@ -12,4 +12,4 @@ jobs:
 
   Code-Dependency-Scan:
     name: Dependency-Scan
-    uses: ./../.github/workflows/dependency-scan.yml
+    uses: ./.github/workflows/dependency-scan.yml
