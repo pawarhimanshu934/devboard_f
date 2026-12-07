@@ -13,3 +13,7 @@ jobs:
   Code-Dependency-Scan:
     name: Dependency-Scan
     uses: ./.github/workflows/dependency-scan.yml
+
+  Secret-Scanning:
+    name: Secret-Scanning using Gitleaks 
+    uses: ./.github/workflows/secret-scanning.yml
