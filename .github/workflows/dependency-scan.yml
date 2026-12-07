@@ -26,7 +26,7 @@ jobs:
       - name: Scan Dependencies
         working-directory: ./frontend
         continue-on-error: true
-        run: npm audit --audit-level=high > node-report.txt
+        run: npm audit --audit-level=high | tee node-report.txt
 
       - name: Upload Scan report
         if: always()
@@ -55,7 +55,7 @@ jobs:
       - name: Run govulncheck and save to .txt
         working-directory: ./backend
         continue-on-error: true
-        run: govulncheck ./... > govulncheck-report.txt
+        run: govulncheck ./... | tee govulncheck-report.txt
 
       - name: Upload Scan report
         if: always()
