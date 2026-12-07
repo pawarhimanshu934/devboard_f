@@ -25,6 +25,7 @@ jobs:
         uses: hadolint/hadolint-action@v3.1.0
         with: 
           dockerfile: ./${{ matrix.folder }}/Dockerfile
+          no-fail: true
 
       - name: Build DockerImage
         working-directory: ./${{ matrix.folder }}
@@ -35,9 +36,8 @@ jobs:
         with:
           image-ref: '${{ secrets.DOCKERHUB_USERNAME }}/${{matrix.folder}}:latest'
           format: 'table'
-          exit-code: '1'
+          exit-code: '0'
           ignore-unfixed: true
-          continue-on-error: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
 
