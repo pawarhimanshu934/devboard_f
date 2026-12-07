@@ -7,5 +7,9 @@ on:
   
 jobs:
   Code-Quality:
-    name:  Run Code Linting
-    uses: ./.github/workflows/ci.yml
+    name:  Code Linting
+    uses: ./.github/workflows/code-quality.yml
+
+  Code-Dependency-Scan:
+    name: Dependency-Scan
+    uses: ./../.github/workflows/dependency-scan.yml
