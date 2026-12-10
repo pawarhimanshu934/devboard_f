@@ -32,6 +32,12 @@ jobs:
     name: Running Unit test on frontend/backend
     uses: ./.github/workflows/unit-test.yml
 
+  Docker-push:
+    name: Docker Image Push to DockerHub
+    needs: [Docker-Scan]
+    uses: ./.github/workflows/docker-push.yml
+    secrets: inherit
+
   Deploy:
     name: Deploy Code to EC2
     needs: [Code-Quality, Code-Dependency-Scan, Secret-Scanning, Docker-Scan, Sonar-Scan, Unit-tests]
