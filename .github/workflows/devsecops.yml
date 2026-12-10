@@ -31,3 +31,8 @@ jobs:
   Unit-tests:
     name: Running Unit test on frontend/backend
     uses: ./.github/workflows/unit-test.yml
+
+  Deploy:
+    name: Deploy Code to EC2
+    needs: [Code-Quality, Code-Dependency-Scan, Secret-Scanning, Docker-Scan, Sonar-Scan, Unit-tests]
+    uses: ./.github/workflows/deploy.yml
