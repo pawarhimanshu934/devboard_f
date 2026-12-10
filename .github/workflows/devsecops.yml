@@ -27,3 +27,7 @@ jobs:
     name: Checking Code-Quality using SonarQube
     uses: ./.github/workflows/sonarqube.yml
     secrets: inherit
+
+  Unit-tests:
+    name: Running Unit test on frontend/backend
+    uses: ./.github/workflows/unit-test.yml
