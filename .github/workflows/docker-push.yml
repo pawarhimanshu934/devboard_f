@@ -11,7 +11,7 @@ jobs:
         folder: [frontend, backend]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Log in to DockerHub
         uses: docker/login-action@v4
@@ -20,9 +20,9 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@v6
         with:
-          context: .
-          dockerfile: ./${{ matrix.folder }}/Dockerfile
+          context: ./${{ matrix.folder }}
+          file: ./${{ matrix.folder }}/Dockerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.folder }}:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folder }}:latest
