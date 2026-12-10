@@ -25,7 +25,7 @@ jobs:
       
       - name: Run Unit-tests on Frontend
         working-directory: ./frontend
-        run: npm test -- --watchAll=false
+        run: npm test
 
   Backend-test:
     name: Running unit test on backend
