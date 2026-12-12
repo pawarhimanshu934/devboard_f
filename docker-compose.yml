@@ -53,10 +53,6 @@ services:
     depends_on:
       frontend:
         condition: service_started
-      # Only applies when the ai profile is on; otherwise it is ignored.
-      ai-service:
-        condition: service_healthy
-        required: false
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
       interval: 5s
