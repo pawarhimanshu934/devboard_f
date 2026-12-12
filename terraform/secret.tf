@@ -1,0 +1,1 @@
+#Create Secret in AWS Secrets Manager

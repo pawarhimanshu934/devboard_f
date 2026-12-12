@@ -1,0 +1,2 @@
+#setup pod identity when your k8 manifest are ready to be deployed. 
+#This will allow your pods to assume IAM roles and access AWS resources securely without needing to manage AWS credentials directly in your application code.
