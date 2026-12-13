@@ -1,0 +1,15 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: devboard-fservice
+  namespace: devboard-ns
+
+spec:
+  type: ClusterIP
+  selector:
+    app: devboard-f
+  ports:
+  - protocol: TCP
+    port: 4173
+    targetPort: 4173
+  

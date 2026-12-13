@@ -1,0 +1,45 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: devboard-fdeployment
+  namespace: devboard-ns
+  labels:
+    app: devboard-f
+
+spec:
+  selector:
+    matchLabels:
+      app: devboard-f
+  replicas: 2
+
+  template:
+    metadata:
+      namespace: devboard-ns
+      labels:
+        app: devboard-f
+    spec:
+      containers:
+      - name: devboard-fcontainer
+        image: hiimanshupawar/devboard-frontend:latest
+        ports:
+        - containerPort: 4173
+
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 4173
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 4173
+          initialDelaySeconds: 3
+          periodSeconds: 5

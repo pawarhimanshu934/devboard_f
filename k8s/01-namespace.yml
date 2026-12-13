@@ -1,0 +1,6 @@
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: devboard-ns
+  labels:
+    app.kubernetes.io/part-of: devboard

@@ -1,0 +1,49 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: devboard-bdeployment
+  namespace: devboard-ns
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devboard-b
+
+  template:
+    metadata:
+      namespace: devboard-ns
+      labels:
+        app: devboard-b
+
+    spec:
+      containers:
+      - name: devboard-bcontainer
+        image: hiimanshupawar/devboard-backend:latest
+        envFrom:
+        - configMapRef:
+            name: devboard-configmap
+        - secretRef:
+            name: devboard-secret
+        ports:
+        - containerPort: 8080
+
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "300m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5

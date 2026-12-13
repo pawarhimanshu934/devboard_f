@@ -32,7 +32,7 @@ module "eks" {
     }
 
     metrics-server     = {}
-    aws-ebs-csi-driver = {}
+    # aws-ebs-csi-driver = {}
 
   }
 
@@ -42,6 +42,7 @@ module "eks" {
       # Starting on 1.30, AL2023 is the default AMI type for EKS managed node groups
       ami_type       = "AL2023_x86_64_STANDARD"
       instance_types = [var.node_instance_type]
+
 
       min_size     = var.minimum_node_size
       max_size     = var.maximum_node_size
