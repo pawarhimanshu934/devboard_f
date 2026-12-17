@@ -53,3 +53,16 @@ variable "node_disk_size" {
   default     = 20
 
 }
+
+variable "secret_name" {
+  description = "The name of the secret."
+  type        = string
+  default     = "devboard/postgres"
+
+}
+
+variable "argocd_chart_version" {
+  description = "The version of the ArgoCD Helm chart to deploy."
+  type        = string
+  default     = "10.20.12"
+}

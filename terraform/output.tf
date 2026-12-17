@@ -43,3 +43,4 @@ output "configure_kubectl" {
   description = "Point kubectl at the new cluster"
   value       = "aws eks update-kubeconfig --name ${module.eks.cluster_name} --region ${var.region}"
 }
+

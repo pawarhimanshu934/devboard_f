@@ -32,7 +32,7 @@ module "eks" {
     }
 
     metrics-server     = {}
-    # aws-ebs-csi-driver = {}
+    aws-ebs-csi-driver = {}
 
   }
 

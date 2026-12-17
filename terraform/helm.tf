@@ -5,6 +5,10 @@
 #   -n envoy-gateway-system \
 #   --create-namespace
 
+#install exteranl secret operator using helm
+
+
+
 
 #install argo-cd using helm
 

@@ -1,3 +1,6 @@
+#This configMap is used to feed data inside the postgres container on initial boot
+#The files are being mounted to the /docker-entrypoint-initdb.d folder inside the container
+#The container will run the scripts in alphabetical order
 apiVersion: v1
 kind: ConfigMap
 metadata:
