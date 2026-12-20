@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: devboard-bcontainer
-        image: hiimanshupawar/devboard-backend:latest
+        image: hiimanshupawar/devboard-backend:60cce4d
         envFrom:
         - configMapRef:
             name: devboard-configmap
