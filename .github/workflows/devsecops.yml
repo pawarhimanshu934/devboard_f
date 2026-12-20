@@ -1,11 +1,14 @@
 name: devsecops-pipeline 
 
 on:
-  workflow_dispatch:
-  # push:
-  #   branches:
-  #     - himanshu
-  
+
+  push:
+    branches:
+      - himanshu
+
+permissions: 
+  contents: read
+
 jobs:
   Code-Quality:
     name:  Code Linting
@@ -39,7 +42,8 @@ jobs:
     uses: ./.github/workflows/docker-push.yml
     secrets: inherit
 
-  Deploy:
-    name: Deploy Code to EC2
-    needs: [Code-Quality, Code-Dependency-Scan, Secret-Scanning, Docker-Scan, Sonar-Scan, Unit-tests]
-    uses: ./.github/workflows/deploy.yml
+  Update-Manifest:
+    name: Updates K8 manifest file with latest tags.
+    needs: [Code-Quality, Code-Dependency-Scan, Secret-Scanning, Docker-Scan, Sonar-Scan, Unit-tests, Docker-push]
+    uses: ./.github/workflows/update-manifest.yml
+    secrets: inherit

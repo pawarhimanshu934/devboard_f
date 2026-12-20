@@ -32,7 +32,8 @@ module "external_secrets_pod_identity" {
     this = {
       cluster_name    = module.eks.cluster_name
       namespace       = "external-secrets"
-      service_account = "external-secrets-sa"
+      service_account = "external-secrets-sa"   
+      #enure your service account name matches with the service account name you gave during external secret operator installation.
     }
   }
 
@@ -59,3 +60,12 @@ module "external_secrets_pod_identity" {
 
 # Solution 2:
 # Create pod-identity.tf file and add the role for aws ebs csi driver. 
+
+
+# External Secrets Operator (ESO) Installation command:
+
+# helm install external-secrets \
+#   external-secrets/external-secrets \
+#   -n external-secrets \
+#   --create-namespace \
+#   --set serviceAccount.name="external-secrets-sa" 

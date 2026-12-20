@@ -5,8 +5,6 @@ metadata:
   namespace: devboard-ns
 data:
   # property-like keys; each key maps to a simple value
-  POSTGRES_USER: devboard
-  POSTGRES_DB : devboard
   OTEL_SDK_DISABLED: "true"
 
 
