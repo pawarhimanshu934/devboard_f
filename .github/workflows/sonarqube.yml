@@ -16,6 +16,7 @@ jobs:
 
       - name: SonarQube-Scan
         uses: SonarSource/sonarqube-scan-action@v8.4.0
+        continue-on-error: true  #make it false when your self hosted runner is up and running
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
