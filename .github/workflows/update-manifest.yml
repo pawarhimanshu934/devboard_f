@@ -33,5 +33,5 @@ jobs:
           git config --global user.email "actions@github"
 
           git add k8s/*
-          git commit -m "Updated Kubernetes manifests with new image tags for commit ${{ steps.sha.output.short }} [skip ci]" || echo "no changes to commit"
+          git commit -m "Updated Kubernetes manifests with new image tags for commit ${{ steps.sha.outputs.short }} [skip ci]" || echo "no changes to commit"
           git push origin ${{ github.ref_name }} 

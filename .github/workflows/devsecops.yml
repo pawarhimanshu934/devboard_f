@@ -45,5 +45,7 @@ jobs:
   Update-Manifest:
     name: Updates K8 manifest file with latest tags.
     needs: [Code-Quality, Code-Dependency-Scan, Secret-Scanning, Docker-Scan, Sonar-Scan, Unit-tests, Docker-push]
+    permissions:
+      contents: write
     uses: ./.github/workflows/update-manifest.yml
     secrets: inherit
