@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
       - name: devboard-fcontainer
-        image: hiimanshupawar/devboard-frontend:60cce4d
+        image: hiimanshupawar/devboard-frontend:bd5fc3b
         ports:
         - containerPort: 4173
 
