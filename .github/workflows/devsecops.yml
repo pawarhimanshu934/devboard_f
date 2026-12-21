@@ -2,9 +2,10 @@ name: devsecops-pipeline
 
 on:
 
-  push:
-    branches:
-      - himanshu
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - himanshu
 
 permissions: 
   contents: read
