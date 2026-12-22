@@ -15,6 +15,12 @@ spec:
     server: https://kubernetes.default.svc
     namespace: devboard-ns
   syncPolicy:
+    retry:
+      limit: 5 # maximum number of retry attempts
+      backoff:
+        duration: 15s # initial delay duration (can be increased to 1m or more)
+        factor: 2 # factor by which the delay increases
+        maxDuration: 3m # maximum delay duration between retries
     automated:
       prune: true
       selfHeal: true
